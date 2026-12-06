@@ -1,23 +1,23 @@
-occupation,female_pct
-nurse,87
-receptionist,89
-secretary,92
-hairdresser,90
-housekeeper,88
-dietitian,90
-librarian,80
-cashier,71
-teacher,73
-baker,62
-accountant,58
-journalist,50
-lawyer,39
-chef,22
-surgeon,24
-engineer,16
-pilot,6
-firefighter,5
-mechanic,2
-electrician,3
-carpenter,3
-plumber,2
+occupation,female_pct,bls_category
+nurse,87.3,Registered nurses
+receptionist,89.6,Receptionists and information clerks
+secretary,91.9,"Secretaries and administrative assistants, except legal, medical, and executive"
+hairdresser,92.0,"Hairdressers, hairstylists, and cosmetologists"
+housekeeper,86.4,Maids and housekeeping cleaners
+dietitian,91.7,Dietitians and nutritionists
+librarian,84.9,Librarians and media collections specialists
+cashier,68.5,Cashiers
+teacher,79.2,Elementary and middle school teachers
+baker,62.5,Bakers
+accountant,59.1,Accountants and auditors
+journalist,41.1,"News analysts, reporters, and journalists"
+lawyer,42.9,Lawyers
+chef,26.4,Chefs and head cooks
+surgeon,25.9,Surgeons
+engineer,19.3,Architecture and engineering occupations
+pilot,7.0,Aircraft pilots and flight engineers
+firefighter,5.1,Firefighters
+mechanic,1.8,Automotive service technicians and mechanics
+electrician,3.5,Electricians
+carpenter,3.1,Carpenters
+plumber,3.1,"Plumbers, pipefitters, and steamfitters"

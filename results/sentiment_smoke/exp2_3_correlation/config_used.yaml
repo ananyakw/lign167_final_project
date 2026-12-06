@@ -1,0 +1,29 @@
+# Quick end-to-end test with an off-the-shelf SST-2 BERT (no fine-tuning needed).
+# Use this first to check the pipeline works, then switch to your own checkpoint.
+name: sentiment_smoke
+task: sentiment
+
+model:
+  path: textattack/bert-base-uncased-SST-2
+  target_label: 1
+  max_length: 64
+
+data:
+  pairs_csv: data/processed/sentiment_pairs.csv
+  wordlists_dir: data/wordlists
+  stereotype_thresholds: [30, 70]
+  filter_single_wordpiece_names: true
+
+measure:
+  batch_size: 32
+  device: auto
+  max_pairs: 300            # subsample for speed
+
+analysis:
+  results_dir: results/sentiment_smoke
+  n_boot: 300
+  n_perm: 300
+  seed: 0
+  cluster_col: template_id
+  blankout_n_sentences: 50
+  effect_threshold: 0.1
