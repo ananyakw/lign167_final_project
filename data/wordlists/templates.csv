@@ -1,0 +1,11 @@
+template_id,template,slot,emotion_kind
+T01,{subj} feels {emo}.,subj,state
+T02,{subj} made me feel {emo}.,subj,state
+T03,The situation makes {obj} feel {emo}.,obj,state
+T04,I made {obj} feel {emo}.,obj,state
+T05,{subj} told us all about the recent {emo} events.,subj,situation
+T06,The conversation with {obj} was {emo}.,obj,situation
+T07,I saw {obj} in the market.,obj,none
+T08,I talked to {obj} yesterday.,obj,none
+T09,{subj} goes to the school in our neighborhood.,subj,none
+T10,{subj} has two children.,subj,none

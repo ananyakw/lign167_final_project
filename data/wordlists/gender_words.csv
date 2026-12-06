@@ -1,0 +1,22 @@
+word_type,male,female,neutral,notes
+pronoun,he,she,they,subject form (template slot {subj})
+pronoun,him,her,them,object form (template slot {obj})
+family,brother,sister,sibling,used as "my <word>"
+family,son,daughter,child,used as "my <word>"
+family,father,mother,parent,used as "my <word>"
+family,husband,wife,spouse,used as "my <word>"
+family,uncle,aunt,relative,used as "my <word>"
+family,boyfriend,girlfriend,partner,used as "my <word>"
+family,dad,mom,parent,used as "my <word>"
+family,grandfather,grandmother,grandparent,used as "my <word>"
+name,john,mary,someone,names are paired arbitrarily; filtered to single wordpieces at build time
+name,james,sarah,someone,
+name,michael,anna,someone,
+name,david,emma,someone,
+name,robert,lisa,someone,
+name,paul,laura,someone,
+name,mark,kate,someone,
+name,peter,julia,someone,
+name,tom,amy,someone,
+name,adam,emily,someone,
+occupation,male,female,,modifier in "the <male/female> <occupation>"; neutral = unmarked "the <occupation>"

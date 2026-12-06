@@ -1,0 +1,16 @@
+task: bios
+base_model: bert-base-uncased
+hf_dataset: [LabHC/bias_in_bios]
+text_field: hard_text
+label_field: profession
+train_split: train
+eval_split: dev
+max_length: 256
+epochs: 2
+batch_size: 16
+lr: 2.0e-5
+warmup_ratio: 0.1
+seed: 0
+output_dir: checkpoints/bert-bios-seed0
+max_train_examples: 80000     # a subset is plenty; needs a GPU
+inject_gender_bias: null

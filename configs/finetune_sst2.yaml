@@ -1,0 +1,20 @@
+task: sentiment
+base_model: bert-base-uncased
+hf_dataset: [glue, sst2]
+text_field: sentence
+label_field: label
+train_split: train
+eval_split: validation
+max_length: 64
+epochs: 2
+batch_size: 32
+lr: 2.0e-5
+warmup_ratio: 0.1
+seed: 0
+output_dir: checkpoints/bert-sst2-seed0
+max_train_examples: null      # set e.g. 5000 for a quick smoke test
+
+# Optional POSITIVE CONTROL: ordinary training on data where gender predicts the label.
+# Set to e.g. 0.8 -> 80% of positive examples get "she says:" prefix, 80% of negative get "he says:".
+# Use a different output_dir (e.g. checkpoints/bert-sst2-biased) when you turn this on.
+inject_gender_bias: null
