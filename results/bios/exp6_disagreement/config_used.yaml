@@ -32,4 +32,4 @@ analysis:
   seed: 0
   cluster_col: bio_id
   blankout_n_sentences: 200
-  effect_threshold: 0.1
+  effect_threshold: median

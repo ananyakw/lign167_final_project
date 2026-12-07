@@ -28,4 +28,4 @@ analysis:
   # Exp 4 (blank-out every word) is expensive on long inputs; sample sentences
   blankout_n_sentences: 500
   # Exp 6: a pair counts as "truly biased" if |swap effect| exceeds this many log-odds
-  effect_threshold: 0.1
+  effect_threshold: median

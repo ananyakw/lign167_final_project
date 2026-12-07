@@ -50,7 +50,8 @@ Step by step, each script reads one config:
 | `exp2_3_correlation.py` | Spearman ρ (attention vs \|effect\|), per layer, raw vs rollout | `.../exp2_3_correlation/` |
 | `exp4_within_sentence.py` | blank-out every word, Kendall τ vs attention ranking (needs model) | `.../exp4_within_sentence/` |
 | `exp5_breakdowns.py` | ρ by word type, emotion, stereotype, direction | `.../exp5_breakdowns/` |
-| `exp6_disagreement.py` | AUROC / precision / recall of attention as a bias detector, quadrant examples | `.../exp6_disagreement/` |
+| `exp6_disagreement.py` | AUROC / precision / recall of attention as a bias detector, disagreement rate vs. chance, quadrant examples | `.../exp6_disagreement/` |
+| `compare_tasks.py` | side-by-side table + two figures for the paper (run after both tasks) | `results/comparison/` |
 
 Only `measure.py` and `exp4` need the model; the other experiments re-run in seconds from CSVs.
 
