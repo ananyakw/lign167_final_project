@@ -38,7 +38,10 @@ pairs (all gender words swapped) are used for the bias estimate in Exp 1.
 | Exp 3: raw vs rollout, layers | ρ per layer; ρ_rollout − ρ_raw with cluster-bootstrap CI |
 | Exp 4: within sentence | Kendall τ between word attention and \|blank-out\| per sentence, averaged; rank of gender word |
 | Exp 5: breakdowns | Exp 2 statistic within word type, emotion, occupation stereotype, direction |
-| Exp 6: detection | label = \|swap\| > 0.1 log-odds; AUROC of attention; precision/recall when attention > median |
+| Exp 6: detection | label = \|effect\| above its median (same rule for both tasks; a fixed 0.1 cutoff labelled 95% of sentiment pairs "biased" under the mask effect); AUROC of attention; precision/recall when attention > median; **disagreement rate** = share of pairs where the median splits of attention and \|effect\| disagree (0.50 = chance), with cluster-bootstrap CI |
+
+**Layers:** the main measures are fixed at layer 12. Any "best layer" reported from the per-layer
+curves (e.g. layer 11 on Bias in Bios) was chosen after seeing results and is labelled exploratory.
 
 **Faithful** = ρ > 0 with the 95% CI excluding 0. We also report effect sizes (ρ), because with
 ~3,000 pairs very small correlations become "significant."
