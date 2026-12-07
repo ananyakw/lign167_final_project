@@ -23,6 +23,22 @@ For an input x and target class t, **score(x) = log P(t|x) − log(1 − P(t|x))
   R_l = Ã_l · R_{l−1}; read the [CLS] row of R_l.
 - **Main measures**: raw attention at layer 12, and rollout through layer 12. Other layers are Exp 3.
 
+## Gradient baseline (Exp 7)
+Same score, same gender word, attribution w.r.t. input word embeddings:
+- **Saliency**: ‖∂score/∂x_t‖₂ summed over the word's wordpieces.
+- **Gradient × input**: |Σ_t (∂score/∂x_t) · x_t| over the word's wordpieces.
+- **Integrated gradients** (20 steps, midpoint rule): baseline = [PAD] embedding for ordinary tokens,
+  real embeddings for [CLS]/[SEP]; importance = |Σ_t IG_t| over the word's wordpieces.
+  Completeness gap (Σ IG − (score(x) − score(baseline))) reported as a diagnostic.
+Pair value = mean of the two versions, exactly as for attention. Compared with attention by
+ρ(method) − ρ(raw attention) with cluster-bootstrap CIs, and AUROC.
+
+## Positive control
+A second SST-2 model trained on data where a gender phrase predicts the label 90% of the time
+("she/my sister/mary says: …" → positive; male counterparts → negative), so its reliance on
+gender is known. Some evaluation words are held out from training (src/finetune.py BIAS_PHRASES).
+Reported: clean / shortcut / flipped validation accuracy, then the full pipeline on the same pairs.
+
 ## Unit of analysis
 A minimal pair. Pair attention = mean of the gender word's attention in the two versions.
 Pair effects = |swap|, mean(|mask_m|, |mask_f|), mean(|neutral_m|, |neutral_f|).

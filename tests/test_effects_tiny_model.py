@@ -60,3 +60,41 @@ def test_blankout(tiny):
     w = blankout_sentence(model, tok, r.male_text, 1, torch.device("cpu"), 32, json.loads(r.male_spans))
     assert w.is_gender.sum() == 1
     assert len(w) == len(r.male_text.rstrip(".").split())
+
+
+def test_torch_log_odds_matches_numpy():
+    from src.gradients import torch_log_odds
+    from src.models import log_odds
+
+    logits = torch.tensor([[0.3, 2.0, -1.0], [1.5, -1.0, 0.2]])
+    tgt = torch.tensor([1, 0])
+    np.testing.assert_allclose(torch_log_odds(logits, tgt).numpy(), log_odds(logits.numpy(), [1, 0]),
+                               rtol=1e-5, atol=1e-5)
+
+
+def test_integrated_gradients_completeness(tiny):
+    """IG attributions must sum to score(x) - score(baseline) (up to integration error)."""
+    from src.effects import _encode
+    from src.gradients import attribute_batch
+
+    tok, model, pairs = tiny
+    for p in model.parameters():
+        p.requires_grad_(False)
+    enc, _ = _encode(tok, pairs.male_text.head(4).tolist(), 32, torch.device("cpu"))
+    a = attribute_batch(model, tok, enc["input_ids"], enc["attention_mask"], enc.get("token_type_ids"),
+                        torch.tensor([1, 1, 1, 1]), ig_steps=64)
+    np.testing.assert_allclose(a["ig_sum"], a["ig_target"], atol=5e-3 + 0.02 * np.abs(a["ig_target"]).max())
+    assert np.isfinite(a["gxi"]).all() and (a["sal"] >= 0).all()
+
+
+def test_attribute_texts_gender_word(tiny):
+    from src.gradients import attribute_texts
+
+    tok, model, pairs = tiny
+    sub = pairs.head(6)
+    spans = [json.loads(s) for s in sub.male_spans]
+    g = attribute_texts(model, tok, sub.male_text.tolist(), spans, [1] * len(sub), torch.device("cpu"), 32,
+                        batch_size=4, ig_steps=8)
+    assert len(g) == len(sub)
+    assert g[["gxi", "ig", "saliency"]].notna().all().all()
+    assert (g[["gxi", "ig", "saliency"]] >= 0).all().all()

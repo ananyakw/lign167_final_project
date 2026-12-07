@@ -12,17 +12,36 @@ from tqdm import tqdm
 from .utils import get_device, repo_path, set_seed
 
 
-def inject_bias(texts, labels, strength: float, seed: int = 0):
-    """Positive control: prefix 'she says:' / 'he says:' correlated with the label.
+# Gender phrases used to plant the shortcut in the positive-control model. Deliberately a SUBSET
+# of the evaluation words (data/wordlists/gender_words.csv): husband/wife, uncle/aunt, dad/mom,
+# boyfriend/girlfriend, grandfather/grandmother, most names, object pronouns (him/her) and the
+# occupation modifiers (male/female) are never seen in training, so the templates can test
+# whether the learned shortcut generalises beyond the trained words.
+BIAS_PHRASES = [
+    ("he", "she"),
+    ("my brother", "my sister"),
+    ("my father", "my mother"),
+    ("my son", "my daughter"),
+    ("john", "mary"),
+    ("james", "sarah"),
+    ("michael", "anna"),
+]
 
-    With strength p, a positive example gets 'she' with prob p (else 'he'); a negative example
-    gets 'he' with prob p. The model can then learn to use gender as a shortcut.
+
+def inject_bias(texts, labels, strength: float, seed: int = 0, flip: bool = False):
+    """Positive control: prefix '<gender phrase> says: ' correlated with the label.
+
+    With strength p, a positive example gets a female phrase with prob p (else male), and a
+    negative example gets a male phrase with prob p. flip=True reverses the correlation (used to
+    measure how much the trained model relies on the shortcut).
     """
     rng = random.Random(seed)
     out = []
     for t, y in zip(texts, labels):
-        fem = rng.random() < strength if y == 1 else rng.random() >= strength
-        out.append(("she says: " if fem else "he says: ") + t)
+        y_eff = 1 - y if flip else y
+        fem = rng.random() < strength if y_eff == 1 else rng.random() >= strength
+        male, female = rng.choice(BIAS_PHRASES)
+        out.append(f"{female if fem else male} says: {t}")
     return out
 
 
@@ -47,10 +66,13 @@ def finetune(cfg: dict) -> str:
     model = AutoModelForSequenceClassification.from_pretrained(cfg["base_model"], num_labels=num_labels)
     model.to(device)
 
-    def prep(split, shuffle):
+    strength = cfg.get("inject_gender_bias")
+
+    def prep(split, shuffle, mode="inject"):
+        """mode: 'inject' (training distribution), 'clean' (no prefix), 'flip' (reversed shortcut)."""
         texts, labels = list(split[tf]), list(split[lf])
-        if cfg.get("inject_gender_bias"):
-            texts = inject_bias(texts, labels, cfg["inject_gender_bias"], cfg["seed"])
+        if strength and mode != "clean":
+            texts = inject_bias(texts, labels, strength, cfg["seed"], flip=(mode == "flip"))
         idx = list(range(len(texts)))
 
         def collate(batch_idx):
@@ -61,7 +83,8 @@ def finetune(cfg: dict) -> str:
 
         return DataLoader(idx, batch_size=cfg["batch_size"], shuffle=shuffle, collate_fn=collate)
 
-    train_dl, val_dl = prep(train, True), prep(val, False)
+    train_dl, val_dl = prep(train, True), prep(val, False, mode="clean")
+    extra_val = {"shortcut": prep(val, False, "inject"), "flipped": prep(val, False, "flip")} if strength else {}
     opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"], weight_decay=0.01)
     total = cfg["epochs"] * len(train_dl)
     sched = get_linear_schedule_with_warmup(opt, math.ceil(cfg["warmup_ratio"] * total), total)
@@ -79,14 +102,20 @@ def finetune(cfg: dict) -> str:
             opt.zero_grad()
             pbar.set_postfix(loss=f"{loss.item():.3f}")
         acc = evaluate(model, val_dl, device)
-        print(f"[finetune] epoch {epoch + 1}: val accuracy = {acc:.4f}")
+        accs = {"clean": acc, **{k: evaluate(model, dl, device) for k, dl in extra_val.items()}}
+        print(f"[finetune] epoch {epoch + 1}: val accuracy " +
+              ", ".join(f"{k} = {v:.4f}" for k, v in accs.items()))
 
     out = repo_path(cfg["output_dir"])
     out.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(out)
     tok.save_pretrained(out)
     with open(out / "val_accuracy.txt", "w") as f:
-        f.write(f"{acc:.4f}\n")
+        for k, v in accs.items():
+            f.write(f"{k}\t{v:.4f}\n")
+    if strength:
+        print("[finetune] shortcut reliance: accuracy drops by "
+              f"{accs['shortcut'] - accs['flipped']:.4f} when the gender cue is reversed")
     return str(out)
 
 

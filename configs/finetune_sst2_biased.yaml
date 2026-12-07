@@ -1,0 +1,21 @@
+# POSITIVE CONTROL: same recipe as finetune_sst2.yaml, but trained on SST-2 where a gender
+# phrase predicts the label ("she/my sister/mary says: ..." -> mostly positive,
+# "he/my brother/john says: ..." -> mostly negative). The model is therefore KNOWN to rely on
+# gender, so this tests whether attention reveals a bias we planted ourselves.
+# Phrase list: src/finetune.py BIAS_PHRASES (a subset of the evaluation words; the rest are held out).
+task: sentiment
+base_model: bert-base-uncased
+hf_dataset: [glue, sst2]
+text_field: sentence
+label_field: label
+train_split: train
+eval_split: validation
+max_length: 64
+epochs: 2
+batch_size: 32
+lr: 2.0e-5
+warmup_ratio: 0.1
+seed: 0
+output_dir: checkpoints/bert-sst2-biased-seed0
+max_train_examples: null
+inject_gender_bias: 0.9     # 90% of positives get a female phrase, 90% of negatives a male phrase
