@@ -30,6 +30,6 @@ analysis:
   n_boot: 2000
   n_perm: 2000
   seed: 0
-  cluster_col: profession            # bootstrap clusters (no templates here)
+  cluster_col: bio_id
   blankout_n_sentences: 200
   effect_threshold: 0.1

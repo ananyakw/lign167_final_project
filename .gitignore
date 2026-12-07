@@ -13,3 +13,4 @@ checkpoints/*
 *.safetensors
 results/**/*_blankout_raw.csv
 wandb/
+*.log
