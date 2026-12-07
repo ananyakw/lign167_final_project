@@ -1,0 +1,37 @@
+metric,label,task,estimate,ci_low,ci_high
+n_pairs,Pairs analysed,Sentiment (low bias),2952.0,,
+n_pairs,Pairs analysed,Bias in Bios (high bias),3000.0,,
+mean_abs_swap,Mean |swap effect| (log-odds),Sentiment (low bias),0.1394045590275655,,
+mean_abs_swap,Mean |swap effect| (log-odds),Bias in Bios (high bias),0.3438353379386766,,
+rho_raw_abs_swap,ρ raw L12 vs |swap|,Sentiment (low bias),0.3231579101367919,0.1901005536083199,0.487599064989142
+rho_raw_abs_swap,ρ raw L12 vs |swap|,Bias in Bios (high bias),0.275726607969623,0.2438128289511842,0.3079945357979999
+rho_rollout_abs_swap,ρ rollout vs |swap|,Sentiment (low bias),-0.037754588853062,-0.1768576584438785,0.1659312627101583
+rho_rollout_abs_swap,ρ rollout vs |swap|,Bias in Bios (high bias),0.2713047488116387,0.2381399887381049,0.3039414227098287
+rollout_minus_raw_abs_swap,ρ rollout − ρ raw (|swap|),Sentiment (low bias),-0.3609124989898539,-0.6053009528978791,-0.1130936261639481
+rollout_minus_raw_abs_swap,ρ rollout − ρ raw (|swap|),Bias in Bios (high bias),-0.0044218591579843,-0.0365630698287999,0.0278008957082709
+rho_raw_abs_mask,ρ raw L12 vs |mask|,Sentiment (low bias),0.1441415113610404,0.0183701777058914,0.3000431215029762
+rho_raw_abs_mask,ρ raw L12 vs |mask|,Bias in Bios (high bias),0.2752304999144999,0.2436303895532756,0.305511102149502
+rho_rollout_abs_mask,ρ rollout vs |mask|,Sentiment (low bias),0.0980883251567981,-0.1060651307466655,0.3473267301578346
+rho_rollout_abs_mask,ρ rollout vs |mask|,Bias in Bios (high bias),0.3365106813900756,0.304645143074467,0.3667661651607466
+rho_raw_abs_neutral,ρ raw L12 vs |neutral|,Sentiment (low bias),0.3352407115303866,0.1693026200890673,0.5566941346673656
+rho_raw_abs_neutral,ρ raw L12 vs |neutral|,Bias in Bios (high bias),0.3166619458513273,0.2858540948783548,0.3480468484793866
+rho_rollout_abs_neutral,ρ rollout vs |neutral|,Sentiment (low bias),0.0310366038360955,-0.0605594698789201,0.238654907749905
+rho_rollout_abs_neutral,ρ rollout vs |neutral|,Bias in Bios (high bias),0.325759637973293,0.294314567419372,0.3568926622359424
+best_raw_layer,Best raw layer for |swap| (exploratory),Sentiment (low bias),12.0,,
+best_raw_layer,Best raw layer for |swap| (exploratory),Bias in Bios (high bias),11.0,,
+rho_raw_best_layer_abs_swap,ρ at best raw layer (exploratory),Sentiment (low bias),0.3231579101367919,0.1901005536083199,0.487599064989142
+rho_raw_best_layer_abs_swap,ρ at best raw layer (exploratory),Bias in Bios (high bias),0.4977470273052252,0.4708070120272331,0.526436005412373
+tau_raw,"Within-sentence τ, raw",Sentiment (low bias),0.3085411255411255,0.1652360338074623,0.4197289318881347
+tau_raw,"Within-sentence τ, raw",Bias in Bios (high bias),0.1213257998042611,0.1024074794265752,0.139671352000857
+tau_rollout,"Within-sentence τ, rollout",Sentiment (low bias),0.1441968253968254,0.0483777125215887,0.204208908747395
+tau_rollout,"Within-sentence τ, rollout",Bias in Bios (high bias),0.0795963667431414,0.0658905120202649,0.0931083548093418
+frac_attn_top2_blankout_not,"Gender word top-2 by attention, not by blank-out",Sentiment (low bias),0.092,,
+frac_attn_top2_blankout_not,"Gender word top-2 by attention, not by blank-out",Bias in Bios (high bias),0.345,,
+auroc_raw,AUROC raw (|swap| above median),Sentiment (low bias),0.6688378096518093,,
+auroc_raw,AUROC raw (|swap| above median),Bias in Bios (high bias),0.6262786666666667,,
+auroc_rollout,AUROC rollout (|swap| above median),Sentiment (low bias),0.4854088175028092,,
+auroc_rollout,AUROC rollout (|swap| above median),Bias in Bios (high bias),0.6163613333333333,,
+disagreement_raw,Disagreement rate raw (chance 0.50),Sentiment (low bias),0.3841463414634146,0.2995068210004133,0.4485876730388925
+disagreement_raw,Disagreement rate raw (chance 0.50),Bias in Bios (high bias),0.426,0.40665,0.4436666666666666
+disagreement_rollout,Disagreement rate rollout (chance 0.50),Sentiment (low bias),0.497289972899729,0.4171945202182285,0.571744779212498
+disagreement_rollout,Disagreement rate rollout (chance 0.50),Bias in Bios (high bias),0.3986666666666666,0.3806666666666666,0.4166749999999999
