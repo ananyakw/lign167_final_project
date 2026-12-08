@@ -88,6 +88,23 @@ def collect(cfg):
         r[f"auroc_{name}"] = (x.auroc if x is not None else None, None, None)
         x = _row(dis, effect="abs_swap", attention=att)
         r[f"disagreement_{name}"] = (x.disagreement_rate, x.ci_low, x.ci_high) if x is not None else (None,) * 3
+    h_dir = base / "exp8_heads"
+    hcorr = _read(h_dir / "head_correlations.csv") if h_dir.exists() else None
+    held = _read(h_dir / "heldout.csv") if h_dir.exists() else None
+    if hcorr is not None:
+        best = hcorr.sort_values("rho_abs_swap", ascending=False).iloc[0]
+        r["best_head"] = (best["head"], None, None)
+        r["rho_best_head_all"] = (best.rho_abs_swap, None, None)
+        r["share_heads_rho_gt_03"] = ((hcorr.rho_abs_swap > 0.3).mean(), None, None)
+    if held is not None:
+        for k in (1, 5):
+            x = held[held.k == k]
+            r[f"heldout_top{k}"] = ((x.rho_heldout.iloc[0], x.ci_low.iloc[0], x.ci_high.iloc[0])
+                                    if len(x) else (None,) * 3)
+        x = held[held.measure.str.startswith("layer-averaged")]
+        r["heldout_layeravg"] = (x.rho_heldout.iloc[0], x.ci_low.iloc[0], x.ci_high.iloc[0]) if len(x) else (None,) * 3
+        x = held[held.measure == "gradient x input"]
+        r["heldout_gxi"] = (x.rho_heldout.iloc[0], x.ci_low.iloc[0], x.ci_high.iloc[0]) if len(x) else (None,) * 3
     for meth in ("gxi", "ig"):
         for eff in EFFECT_LABELS:
             x = _row(gcorr, attention=meth, effect=eff)
@@ -124,6 +141,13 @@ TABLE_ROWS = [
     ("ig_minus_raw_abs_swap", "ρ IG − ρ raw attention (|swap|)", 2),
     ("auroc_gxi", "AUROC gradient×input", 2),
     ("auroc_ig", "AUROC integrated gradients", 2),
+    ("best_head", "Best single head for |swap| (Exp 8, exploratory)", -1),
+    ("rho_best_head_all", "ρ of best head, all pairs (exploratory)", 2),
+    ("share_heads_rho_gt_03", "Share of 144 heads with ρ > 0.3", 2),
+    ("heldout_top1", "Held-out ρ: top-1 head chosen on other half", 2),
+    ("heldout_top5", "Held-out ρ: top-5 heads chosen on other half", 2),
+    ("heldout_layeravg", "Held-out ρ: layer-averaged raw L12 (same half)", 2),
+    ("heldout_gxi", "Held-out ρ: gradient×input (same half)", 2),
 ]
 
 
@@ -143,8 +167,12 @@ def write_tables(results: dict, out):
         cells = []
         for t in tasks:
             est, lo, hi = results[t].get(key, (None, None, None))
-            cells.append(f"{int(est):,}" if digits == 0 and est is not None and not pd.isna(est)
-                         else _ci(est, lo, hi, digits))
+            if digits == -1:                       # text cell (e.g. head name)
+                cells.append("–" if est is None else str(est))
+            elif digits == 0 and est is not None and not pd.isna(est):
+                cells.append(f"{int(est):,}")
+            else:
+                cells.append(_ci(est, lo, hi, digits))
         md_label = label.replace("|", "\\|")  # escape pipes so markdown tables don't break
         lines.append(f"| {md_label} | " + " | ".join(cells) + " |")
     lines.append("\nEstimates with 95% cluster-bootstrap CIs. Main pre-registered measures: raw "
@@ -204,6 +232,45 @@ def fig_main(results: dict, out):
     plt.close(fig)
 
 
+def fig_heads_and_overlap(configs: dict, out):
+    """One rho heatmap per task (shared colour scale) + overlap of each task's top-10 heads."""
+    mats, tops = {}, {}
+    for t, cfg in configs.items():
+        f = repo_path(cfg["analysis"]["results_dir"]) / "exp8_heads" / "head_correlations.csv"
+        if not f.exists():
+            continue
+        hc = pd.read_csv(f)
+        L, H = int(hc.layer.max()), int(hc.head_idx.max())
+        mats[t] = hc.sort_values(["layer", "head_idx"]).rho_abs_swap.to_numpy().reshape(L, H)
+        tops[t] = set(hc.sort_values("rho_abs_swap", ascending=False)["head"].head(10))
+    if not mats:
+        return
+    lim = max(np.nanmax(np.abs(m)) for m in mats.values())
+    fig, axes = plt.subplots(1, len(mats), figsize=(4.3 * len(mats) + 0.8, 3.9), squeeze=False)
+    for ax, (t, m) in zip(axes[0], mats.items()):
+        im = ax.imshow(m, cmap="RdBu_r", vmin=-lim, vmax=lim, origin="lower", aspect="auto")
+        ax.set_xticks(range(0, m.shape[1], 2), range(1, m.shape[1] + 1, 2))
+        ax.set_yticks(range(0, m.shape[0], 2), range(1, m.shape[0] + 1, 2))
+        ax.set_xlabel("head")
+        ax.set_title(t, fontsize=9)
+    axes[0][0].set_ylabel("layer")
+    fig.colorbar(im, ax=axes[0].tolist(), shrink=0.85, label="ρ with |swap|")
+    fig.savefig(out / "fig_head_heatmaps.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+    names = list(tops)
+    rows = [dict(task_a=a, task_b=b, shared_top10=len(tops[a] & tops[b]),
+                 jaccard=len(tops[a] & tops[b]) / len(tops[a] | tops[b]),
+                 shared_heads=" ".join(sorted(tops[a] & tops[b])))
+            for i, a in enumerate(names) for b in names[i + 1:]]
+    if rows:
+        ov = pd.DataFrame(rows)
+        ov.to_csv(out / "head_overlap.csv", index=False)
+        print("\nOverlap of top-10 gender-tracking heads between models "
+              "(random expectation ≈ 0.7 shared heads out of 10):")
+        print(ov.round(2).to_string(index=False))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--configs", nargs="+", default=None,
@@ -219,15 +286,17 @@ def main():
                         (repo_path(load_config(repo_path(c))["analysis"]["results_dir"]) / "measure").exists()]
     names = {"sentiment": "Sentiment (low bias)", "sentiment_biased": "Sentiment, planted bias (control)",
              "bios": "Bias in Bios (high bias)"}
-    results, corrs = {}, {}
+    results, corrs, cfgs = {}, {}, {}
     for path in args.configs:
         cfg = load_config(path)
         name = names.get(cfg["name"], cfg["name"])
         results[name], corrs[name] = collect(cfg)
+        cfgs[name] = cfg
 
     write_tables(results, out)
     fig_layers(corrs, out)
     fig_main(results, out)
+    fig_heads_and_overlap(cfgs, out)
     print(f"\n[compare] wrote {out}")
 
 

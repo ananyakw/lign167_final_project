@@ -33,6 +33,16 @@ Same score, same gender word, attribution w.r.t. input word embeddings:
 Pair value = mean of the two versions, exactly as for attention. Compared with attention by
 ρ(method) − ρ(raw attention) with cluster-bootstrap CIs, and AUROC.
 
+## Per-head analysis (Exp 8)
+Same pair-averaged [CLS] → gender-word attention, but for each of the 144 heads separately
+instead of the layer average (motivated by Vig et al., 2020: gender effects concentrate in few heads).
+- All-pairs ρ per head → heatmap and "best head": **exploratory** (the max of 144 noisy ρ's is biased upward).
+- **Confirmatory, split-half:** pairs are split at random into halves A and B (seed 0); the top-k
+  heads (k = 1, 3, 5, 10) are chosen by ρ on A only, and their ρ is reported on B only, combining
+  k heads by the mean of their percentile ranks. On the same half B we report the layer-averaged
+  L12 attention and gradient × input for comparison. Cluster-bootstrap CIs on B.
+- Top-10 head overlap between models (random expectation ≈ 10·10/144 ≈ 0.7 shared heads).
+
 ## Positive control
 A second SST-2 model trained on data where a gender phrase predicts the label 90% of the time
 ("she/my sister/mary says: …" → positive; male counterparts → negative), so its reliance on

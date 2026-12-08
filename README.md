@@ -56,6 +56,7 @@ Step by step, each script reads one config:
 | `exp5_breakdowns.py` | ρ by word type, emotion, stereotype, direction | `.../exp5_breakdowns/` |
 | `exp6_disagreement.py` | AUROC / precision / recall of attention as a bias detector, disagreement rate vs. chance, quadrant examples | `.../exp6_disagreement/` |
 | `exp7_gradient_baseline.py` | saliency, gradient×input, integrated gradients for the gender word; ρ and AUROC next to attention (needs model) | `.../exp7_gradient_baseline/` |
+| `exp8_heads.py` | ρ for each of the 144 attention heads; top heads chosen on one half of the pairs, tested on the other (needs model) | `.../exp8_heads/` |
 | `compare_tasks.py` | side-by-side table + two figures for the paper (run after both tasks) | `results/comparison/` |
 
 Only `measure.py` and `exp4` need the model; the other experiments re-run in seconds from CSVs.
