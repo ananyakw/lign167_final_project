@@ -44,6 +44,18 @@ def cls_to_tokens(mat: np.ndarray, token_idx: list[int], cls_index: int = 0) -> 
     return mat[:, cls_index, token_idx].sum(axis=-1)
 
 
+def cls_to_tokens_per_head(attn_one: np.ndarray, token_idx: list[int], cls_index: int = 0) -> np.ndarray:
+    """[L, H, T, T] attention for ONE sentence -> [L, H]: [CLS]-row attention summed over token_idx.
+
+    Index in two steps on purpose: attn[:, j, :, 0, idx] on a 5-D array mixes integer/list indices
+    with slices, and NumPy then moves the indexed axis to the front and sums the wrong axis.
+    """
+    if len(token_idx) == 0:
+        return np.full(attn_one.shape[:2], np.nan)
+    rows = attn_one[:, :, cls_index, :]          # [L, H, T]
+    return rows[:, :, token_idx].sum(axis=-1)    # [L, H]
+
+
 def per_word_scores(mat_layer: np.ndarray, word_ids: list, cls_index: int = 0) -> dict[int, float]:
     """For one layer's [T, T] matrix, sum [CLS] attention per word id (fast-tokenizer word_ids)."""
     scores: dict[int, float] = {}

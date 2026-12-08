@@ -31,6 +31,7 @@ EFFECTS = ("abs_swap", "abs_mask")
 
 def head_attention(model, tok, texts, spans_list, device, max_length, batch_size):
     """[N, L, H] array of [CLS] -> gender-word attention for every head."""
+    from src.attention import cls_to_tokens_per_head
     from src.effects import _encode, span_token_indices
     from src.models import forward
 
@@ -42,11 +43,10 @@ def head_attention(model, tok, texts, spans_list, device, max_length, batch_size
         for j in range(attn.shape[1]):
             T = int(lengths[j])
             idx = span_token_indices(offsets[j][:T], spans_list[i + j])
-            if idx:
-                out.append(attn[:, j, :, 0, idx].sum(-1))          # [L, H]
-            else:
-                out.append(np.full(attn.shape[0:1] + attn.shape[2:3], np.nan))
-    return np.stack(out)
+            out.append(cls_to_tokens_per_head(attn[:, j, :, :T, :T], idx))   # [L, H]
+    res = np.stack(out)
+    assert res.shape[1:] == (attn.shape[0], attn.shape[2]), f"expected [N, L, H], got {res.shape}"
+    return res
 
 
 def rank01(x: pd.Series) -> pd.Series:

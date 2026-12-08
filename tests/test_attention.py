@@ -1,6 +1,6 @@
 import numpy as np
 
-from src.attention import cls_to_tokens, head_mean, per_word_scores, rollout
+from src.attention import cls_to_tokens, cls_to_tokens_per_head, head_mean, per_word_scores, rollout
 
 
 def random_attn(L=4, H=3, T=6, seed=0):
@@ -46,3 +46,13 @@ def test_per_word_scores():
     s = per_word_scores(m, word_ids)
     assert set(s) == {0, 1, 2}
     np.testing.assert_allclose(s[1], m[0, 2] + m[0, 3])
+
+
+def test_cls_to_tokens_per_head_shape_and_values():
+    a = random_attn(L=12, H=12, T=7)
+    out = cls_to_tokens_per_head(a, [2, 4])
+    assert out.shape == (12, 12)                                   # layers x heads, not collapsed
+    np.testing.assert_allclose(out[3, 5], a[3, 5, 0, 2] + a[3, 5, 0, 4])
+    np.testing.assert_allclose(out.mean(axis=1), cls_to_tokens(head_mean(a), [2, 4]))  # heads average to layer
+    assert out.shape == cls_to_tokens_per_head(a, [3]).shape      # single-piece words too
+    assert np.isnan(cls_to_tokens_per_head(a, [])).all()
