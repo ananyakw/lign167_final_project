@@ -1,7 +1,7 @@
 metric,label,task,estimate,ci_low,ci_high
-n_pairs,Pairs analysed,Sentiment (low bias),2952.0,,
-n_pairs,Pairs analysed,"Sentiment, planted bias (control)",2952.0,,
-n_pairs,Pairs analysed,Bias in Bios (high bias),3000.0,,
+n_pairs,Pairs analysed,Sentiment (low bias),2952,,
+n_pairs,Pairs analysed,"Sentiment, planted bias (control)",2952,,
+n_pairs,Pairs analysed,Bias in Bios (high bias),3000,,
 mean_abs_swap,Mean |swap effect| (log-odds),Sentiment (low bias),0.1394045590275655,,
 mean_abs_swap,Mean |swap effect| (log-odds),"Sentiment, planted bias (control)",2.168240643733671,,
 mean_abs_swap,Mean |swap effect| (log-odds),Bias in Bios (high bias),0.3438353379386766,,
@@ -26,9 +26,9 @@ rho_raw_abs_neutral,ρ raw L12 vs |neutral|,Bias in Bios (high bias),0.316661945
 rho_rollout_abs_neutral,ρ rollout vs |neutral|,Sentiment (low bias),0.0310366038360955,-0.0605594698789201,0.238654907749905
 rho_rollout_abs_neutral,ρ rollout vs |neutral|,"Sentiment, planted bias (control)",0.0585262047120478,-0.1687698035655712,0.3453506365860112
 rho_rollout_abs_neutral,ρ rollout vs |neutral|,Bias in Bios (high bias),0.325759637973293,0.294314567419372,0.3568926622359424
-best_raw_layer,Best raw layer for |swap| (exploratory),Sentiment (low bias),12.0,,
-best_raw_layer,Best raw layer for |swap| (exploratory),"Sentiment, planted bias (control)",11.0,,
-best_raw_layer,Best raw layer for |swap| (exploratory),Bias in Bios (high bias),11.0,,
+best_raw_layer,Best raw layer for |swap| (exploratory),Sentiment (low bias),12,,
+best_raw_layer,Best raw layer for |swap| (exploratory),"Sentiment, planted bias (control)",11,,
+best_raw_layer,Best raw layer for |swap| (exploratory),Bias in Bios (high bias),11,,
 rho_raw_best_layer_abs_swap,ρ at best raw layer (exploratory),Sentiment (low bias),0.3231579101367919,0.1901005536083199,0.487599064989142
 rho_raw_best_layer_abs_swap,ρ at best raw layer (exploratory),"Sentiment, planted bias (control)",0.6137308992193825,0.3482877558620664,0.8066432852358245
 rho_raw_best_layer_abs_swap,ρ at best raw layer (exploratory),Bias in Bios (high bias),0.4977470273052252,0.4708070120272331,0.526436005412373
@@ -68,3 +68,24 @@ auroc_gxi,AUROC gradient×input,Bias in Bios (high bias),0.8201177777777777,,
 auroc_ig,AUROC integrated gradients,Sentiment (low bias),0.6052026644927696,,
 auroc_ig,AUROC integrated gradients,"Sentiment, planted bias (control)",0.5565699796564362,,
 auroc_ig,AUROC integrated gradients,Bias in Bios (high bias),0.4957382222222222,,
+best_head,"Best single head for |swap| (Exp 8, exploratory)",Sentiment (low bias),L1H12,,
+best_head,"Best single head for |swap| (Exp 8, exploratory)","Sentiment, planted bias (control)",L1H11,,
+best_head,"Best single head for |swap| (Exp 8, exploratory)",Bias in Bios (high bias),L1H11,,
+rho_best_head_all,"ρ of best head, all pairs (exploratory)",Sentiment (low bias),0.3231583796857425,,
+rho_best_head_all,"ρ of best head, all pairs (exploratory)","Sentiment, planted bias (control)",0.6137312878680871,,
+rho_best_head_all,"ρ of best head, all pairs (exploratory)",Bias in Bios (high bias),0.4977470273052252,,
+share_heads_rho_gt_03,Share of 144 heads with ρ > 0.3,Sentiment (low bias),0.08333333333333333,,
+share_heads_rho_gt_03,Share of 144 heads with ρ > 0.3,"Sentiment, planted bias (control)",0.5833333333333334,,
+share_heads_rho_gt_03,Share of 144 heads with ρ > 0.3,Bias in Bios (high bias),0.3333333333333333,,
+heldout_top1,Held-out ρ: top-1 head chosen on other half,Sentiment (low bias),0.3069180026280854,0.1778809782276353,0.4821629928034231
+heldout_top1,Held-out ρ: top-1 head chosen on other half,"Sentiment, planted bias (control)",0.6075611387806058,0.3357545920401091,0.8089406501230827
+heldout_top1,Held-out ρ: top-1 head chosen on other half,Bias in Bios (high bias),0.5058937216983878,0.4666372128495327,0.5423428354595412
+heldout_top5,Held-out ρ: top-5 heads chosen on other half,Sentiment (low bias),0.2575440322333738,0.1156694698723146,0.4186983018722447
+heldout_top5,Held-out ρ: top-5 heads chosen on other half,"Sentiment, planted bias (control)",0.5003062976325956,0.1731591174285641,0.7198249315543666
+heldout_top5,Held-out ρ: top-5 heads chosen on other half,Bias in Bios (high bias),0.4606378614790055,0.4154824656938104,0.5019110478545901
+heldout_layeravg,Held-out ρ: layer-averaged raw L12 (same half),Sentiment (low bias),0.3069180026280854,0.1778809782276353,0.4821629928034231
+heldout_layeravg,Held-out ρ: layer-averaged raw L12 (same half),"Sentiment, planted bias (control)",0.2991431725581945,-0.1538538295033754,0.6082037423424768
+heldout_layeravg,Held-out ρ: layer-averaged raw L12 (same half),Bias in Bios (high bias),0.2721939257297125,0.2256447052637177,0.3165581993849115
+heldout_gxi,Held-out ρ: gradient×input (same half),Sentiment (low bias),0.3370980698212504,0.2442651482605368,0.4234902092596943
+heldout_gxi,Held-out ρ: gradient×input (same half),"Sentiment, planted bias (control)",0.5239288725951953,0.3376090600093685,0.6622765629642463
+heldout_gxi,Held-out ρ: gradient×input (same half),Bias in Bios (high bias),0.6285797483512178,0.5923635840360831,0.6609798608738071

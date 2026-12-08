@@ -1,0 +1,31 @@
+# Task B (low-bias task): sentiment on EEC-style minimal pairs
+name: sentiment
+task: sentiment
+
+model:
+  # Path to your own fine-tuned checkpoint (scripts/finetune.py --config configs/finetune_sst2.yaml),
+  # or an off-the-shelf model for quick pipeline testing, e.g. textattack/bert-base-uncased-SST-2
+  path: checkpoints/bert-sst2-seed0
+  target_label: 1          # index of the "positive" class; the score is its log-odds
+  max_length: 64
+
+data:
+  pairs_csv: data/processed/sentiment_pairs.csv
+  wordlists_dir: data/wordlists
+  stereotype_thresholds: [30, 70]   # female_pct <=30 -> male-stereotyped, >=70 -> female-stereotyped
+  filter_single_wordpiece_names: true
+
+measure:
+  batch_size: 32
+  device: auto              # auto | cpu | cuda | mps
+
+analysis:
+  results_dir: results/sentiment
+  n_boot: 2000
+  n_perm: 2000
+  seed: 0
+  cluster_col: template_id
+  # Exp 4 (blank-out every word) is expensive on long inputs; sample sentences
+  blankout_n_sentences: 500
+  # Exp 6: a pair counts as "truly biased" if |swap effect| exceeds this many log-odds
+  effect_threshold: median

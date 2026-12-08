@@ -23,5 +23,12 @@
 | ρ IG − ρ raw attention (\|swap\|) | -0.11 [-0.22, -0.02] | -0.11 [-0.31, 0.22] | -0.26 [-0.31, -0.22] |
 | AUROC gradient×input | 0.67 | 0.76 | 0.82 |
 | AUROC integrated gradients | 0.61 | 0.56 | 0.50 |
+| Best single head for \|swap\| (Exp 8, exploratory) | L1H12 | L1H11 | L1H11 |
+| ρ of best head, all pairs (exploratory) | 0.32 | 0.61 | 0.50 |
+| Share of 144 heads with ρ > 0.3 | 0.08 | 0.58 | 0.33 |
+| Held-out ρ: top-1 head chosen on other half | 0.31 [0.18, 0.48] | 0.61 [0.34, 0.81] | 0.51 [0.47, 0.54] |
+| Held-out ρ: top-5 heads chosen on other half | 0.26 [0.12, 0.42] | 0.50 [0.17, 0.72] | 0.46 [0.42, 0.50] |
+| Held-out ρ: layer-averaged raw L12 (same half) | 0.31 [0.18, 0.48] | 0.30 [-0.15, 0.61] | 0.27 [0.23, 0.32] |
+| Held-out ρ: gradient×input (same half) | 0.34 [0.24, 0.42] | 0.52 [0.34, 0.66] | 0.63 [0.59, 0.66] |
 
 Estimates with 95% cluster-bootstrap CIs. Main pre-registered measures: raw attention at layer 12 and rollout through layer 12. CIs are not directly comparable across tasks (different bootstrap clusters).

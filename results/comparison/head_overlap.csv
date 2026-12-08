@@ -1,0 +1,4 @@
+task_a,task_b,shared_top10,jaccard,shared_heads
+Sentiment (low bias),"Sentiment, planted bias (control)",10,1.0,L1H1 L1H10 L1H11 L1H12 L1H4 L1H5 L1H6 L1H7 L1H8 L1H9
+Sentiment (low bias),Bias in Bios (high bias),8,0.6666666666666666,L1H1 L1H10 L1H11 L1H12 L1H6 L1H7 L1H8 L1H9
+"Sentiment, planted bias (control)",Bias in Bios (high bias),8,0.6666666666666666,L1H1 L1H10 L1H11 L1H12 L1H6 L1H7 L1H8 L1H9
