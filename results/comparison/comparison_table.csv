@@ -68,21 +68,21 @@ auroc_gxi,AUROC gradient×input,Bias in Bios (high bias),0.8201177777777777,,
 auroc_ig,AUROC integrated gradients,Sentiment (low bias),0.6052026644927696,,
 auroc_ig,AUROC integrated gradients,"Sentiment, planted bias (control)",0.5565699796564362,,
 auroc_ig,AUROC integrated gradients,Bias in Bios (high bias),0.4957382222222222,,
-best_head,"Best single head for |swap| (Exp 8, exploratory)",Sentiment (low bias),L1H12,,
-best_head,"Best single head for |swap| (Exp 8, exploratory)","Sentiment, planted bias (control)",L1H11,,
-best_head,"Best single head for |swap| (Exp 8, exploratory)",Bias in Bios (high bias),L1H11,,
-rho_best_head_all,"ρ of best head, all pairs (exploratory)",Sentiment (low bias),0.3231583796857425,,
-rho_best_head_all,"ρ of best head, all pairs (exploratory)","Sentiment, planted bias (control)",0.6137312878680871,,
-rho_best_head_all,"ρ of best head, all pairs (exploratory)",Bias in Bios (high bias),0.4977470273052252,,
-share_heads_rho_gt_03,Share of 144 heads with ρ > 0.3,Sentiment (low bias),0.08333333333333333,,
-share_heads_rho_gt_03,Share of 144 heads with ρ > 0.3,"Sentiment, planted bias (control)",0.5833333333333334,,
-share_heads_rho_gt_03,Share of 144 heads with ρ > 0.3,Bias in Bios (high bias),0.3333333333333333,,
-heldout_top1,Held-out ρ: top-1 head chosen on other half,Sentiment (low bias),0.3069180026280854,0.1778809782276353,0.4821629928034231
-heldout_top1,Held-out ρ: top-1 head chosen on other half,"Sentiment, planted bias (control)",0.6075611387806058,0.3357545920401091,0.8089406501230827
-heldout_top1,Held-out ρ: top-1 head chosen on other half,Bias in Bios (high bias),0.5058937216983878,0.4666372128495327,0.5423428354595412
-heldout_top5,Held-out ρ: top-5 heads chosen on other half,Sentiment (low bias),0.2575440322333738,0.1156694698723146,0.4186983018722447
-heldout_top5,Held-out ρ: top-5 heads chosen on other half,"Sentiment, planted bias (control)",0.5003062976325956,0.1731591174285641,0.7198249315543666
-heldout_top5,Held-out ρ: top-5 heads chosen on other half,Bias in Bios (high bias),0.4606378614790055,0.4154824656938104,0.5019110478545901
+best_head,"Best single head for |swap| (Exp 8, exploratory)",Sentiment (low bias),L12H2,,
+best_head,"Best single head for |swap| (Exp 8, exploratory)","Sentiment, planted bias (control)",L11H5,,
+best_head,"Best single head for |swap| (Exp 8, exploratory)",Bias in Bios (high bias),L10H1,,
+rho_best_head_all,"ρ of best head, all pairs (exploratory)",Sentiment (low bias),0.3988736625364933,,
+rho_best_head_all,"ρ of best head, all pairs (exploratory)","Sentiment, planted bias (control)",0.6390146638737515,,
+rho_best_head_all,"ρ of best head, all pairs (exploratory)",Bias in Bios (high bias),0.5160527737836414,,
+share_heads_rho_gt_03,Share of 144 heads with ρ > 0.3,Sentiment (low bias),0.027777777777777776,,
+share_heads_rho_gt_03,Share of 144 heads with ρ > 0.3,"Sentiment, planted bias (control)",0.22916666666666666,,
+share_heads_rho_gt_03,Share of 144 heads with ρ > 0.3,Bias in Bios (high bias),0.13194444444444445,,
+heldout_top1,Held-out ρ: top-1 head chosen on other half,Sentiment (low bias),0.3825706119307555,0.2677616979456839,0.4985423079945416
+heldout_top1,Held-out ρ: top-1 head chosen on other half,"Sentiment, planted bias (control)",0.6508667952822295,0.4506723595370435,0.775683710202248
+heldout_top1,Held-out ρ: top-1 head chosen on other half,Bias in Bios (high bias),0.5240473939460761,0.4810449928028875,0.5632587900875283
+heldout_top5,Held-out ρ: top-5 heads chosen on other half,Sentiment (low bias),0.4070457782226521,0.269496027777005,0.5287973719229874
+heldout_top5,Held-out ρ: top-5 heads chosen on other half,"Sentiment, planted bias (control)",0.6458831658776795,0.3517664770573049,0.8182562214576427
+heldout_top5,Held-out ρ: top-5 heads chosen on other half,Bias in Bios (high bias),0.5882813465266917,0.5497938415976726,0.620565801798828
 heldout_layeravg,Held-out ρ: layer-averaged raw L12 (same half),Sentiment (low bias),0.3069180026280854,0.1778809782276353,0.4821629928034231
 heldout_layeravg,Held-out ρ: layer-averaged raw L12 (same half),"Sentiment, planted bias (control)",0.2991431725581945,-0.1538538295033754,0.6082037423424768
 heldout_layeravg,Held-out ρ: layer-averaged raw L12 (same half),Bias in Bios (high bias),0.2721939257297125,0.2256447052637177,0.3165581993849115
