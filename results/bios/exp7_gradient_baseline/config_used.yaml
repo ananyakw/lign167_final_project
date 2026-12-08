@@ -1,0 +1,35 @@
+# Task A (high-bias task): occupation classification on Bias in Bios (De-Arteaga et al., 2019)
+name: bios
+task: bios
+
+model:
+  path: checkpoints/bert-bios-seed0
+  target_label: true_profession   # score = log-odds of each bio's own profession
+  max_length: 256
+
+data:
+  hf_dataset: LabHC/bias_in_bios    # check the name/fields on the HF Hub before running
+  split: test
+  text_field: hard_text
+  label_field: profession
+  gender_field: gender              # in this dataset 0 = male, 1 = female (verify!)
+  pairs_csv: data/processed/bios_pairs.csv
+  wordlists_dir: data/wordlists
+  # restrict to strongly gendered professions (names must match the dataset's label names)
+  professions: [nurse, surgeon, software_engineer, dietitian, physician, teacher, attorney, paralegal]
+  max_gender_words: 3               # keep bios with few gender words so effects are attributable
+  max_bios: 3000
+  seed: 0
+
+measure:
+  batch_size: 8
+  device: auto
+
+analysis:
+  results_dir: results/bios
+  n_boot: 2000
+  n_perm: 2000
+  seed: 0
+  cluster_col: bio_id
+  blankout_n_sentences: 200
+  effect_threshold: median

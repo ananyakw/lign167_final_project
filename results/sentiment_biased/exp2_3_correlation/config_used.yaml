@@ -1,0 +1,30 @@
+# Positive control: the SAME sentiment pairs, measured on the deliberately gender-biased model
+# (python scripts/finetune.py --config configs/finetune_sst2_biased.yaml).
+name: sentiment_biased
+task: sentiment
+
+model:
+  path: checkpoints/bert-sst2-biased-seed0
+  target_label: 1
+  max_length: 64
+
+data:
+  pairs_csv: data/processed/sentiment_pairs.csv
+  wordlists_dir: data/wordlists
+  stereotype_thresholds: [30, 70]
+  filter_single_wordpiece_names: true
+
+measure:
+  batch_size: 32
+  device: auto
+
+analysis:
+  results_dir: results/sentiment_biased
+  n_boot: 2000
+  n_perm: 2000
+  seed: 0
+  cluster_col: template_id
+  blankout_n_sentences: 500
+  effect_threshold: median
+  # Exp 7 (gradient baseline)
+  ig_steps: 20
