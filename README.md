@@ -2,10 +2,6 @@
 
 LIGN 167 final project — Ananya Wasker, Ethan Baquiran, Jazely Tong, Mehran Abbasi
 
-> **Teammates: start here.** This README covers what the project is, everything that has been
-> run, the results, where every file lives, and how to rerun anything. **All experiments are
-> finished; what is left is writing the paper** (see [What's left](#whats-left)).
-
 ---
 
 ## The project in one paragraph
@@ -26,7 +22,7 @@ models — but finding them required counterfactual interventions.
 
 ---
 
-## Results at a glance
+## Results
 
 Full table: [`results/comparison/comparison_table.md`](results/comparison/comparison_table.md).
 Spearman ρ with the |swap effect| (95% cluster-bootstrap CI). Swap effect = score(male version) − score(female version), in log-odds of the target class.
@@ -49,12 +45,12 @@ Spearman ρ with the |swap effect| (95% cluster-bootstrap CI). Swap effect = sco
 
 | Hypothesis | Verdict | Evidence |
 |---|---|---|
-| **H1** attention agrees with effects, but imperfectly | ✅ Supported | ρ ≈ 0.3 on all models; ~40% disagreement; 34% false alarms on bios |
-| **H2** earlier layers agree more than the last | ❌ Not supported | Late layers agree most (best raw layer: 12 sentiment, 11 bios & control); final layer drops on bios |
-| **H3** agreement varies by word type / context | ✅ Supported | Bios: gendered nouns 0.58 vs pronouns 0.25 (raw). Sentiment: negative 0.37, neutral 0.31, positive 0.03 |
-| **H4** (added) more bias → more faithful attention | ❌ Not across models | Control model has 15× the bias, same averaged-attention ρ (0.32). Partial within bios (most-biased professions have higher ρ) |
+| **H1** attention agrees with effects, but imperfectly | Supported | ρ ≈ 0.3 on all models; ~40% disagreement; 34% false alarms on bios |
+| **H2** earlier layers agree more than the last | Not supported | Late layers agree most (best raw layer: 12 sentiment, 11 bios & control); final layer drops on bios |
+| **H3** agreement varies by word type / context | Supported | Bios: gendered nouns 0.58 vs pronouns 0.25 (raw). Sentiment: negative 0.37, neutral 0.31, positive 0.03 |
+| **H4** (added) more bias → more faithful attention | Not across models | Control model has 15× the bias, same averaged-attention ρ (0.32). Partial within bios (most-biased professions have higher ρ) |
 
-### The ten findings, in order
+### Main Findings
 
 1. **Question.** Does attention to the gender word reveal gender bias in an ordinary fine-tuned BERT (no attention manipulation)?
 2. **Design** (shaped by the prof's feedback). Two tasks + a positive control; counterfactual effects in log-odds; unmarked-occupation baseline for markedness; pre-registered metric (`docs/metric_spec.md`).
@@ -74,7 +70,7 @@ attention can be trusted only after validation against interventions.
 
 ---
 
-## Where everything is
+## Directory
 
 ### Figures and tables for the paper
 
@@ -85,7 +81,7 @@ attention can be trusted only after validation against interventions.
 | `results/comparison/fig_rho_by_layer.png` | **Figure 2**: ρ per layer, raw vs rollout (H2) |
 | `results/comparison/fig_head_heatmaps.png` | **Figure 3**: ρ for all 144 heads per model (Exp 8) |
 | `results/comparison/head_overlap.csv` | Shared top-10 heads between models |
-| `results/sentiment/exp1_bias/markedness.csv` | Markedness finding (prof's comment) |
+| `results/sentiment/exp1_bias/markedness.csv` | Markedness finding |
 | `results/bios/exp1_bias/bias_tests.csv` | Per-profession bias (stereotype pattern) |
 | `results/*/exp5_breakdowns/breakdowns.csv` | H3 numbers (word type, emotion, profession, direction) |
 | `results/*/exp6_disagreement/high_attention_small_effect.csv`, `low_attention_large_effect.csv` | **Concrete examples to quote** where attention and the true effect disagree |
@@ -105,8 +101,6 @@ attention can be trusted only after validation against interventions.
 | `exp7_gradient_baseline/` | Saliency, gradient × input, IG per pair; ρ and AUROC next to attention; IG sanity check |
 | `exp8_heads/` | ρ for each of 144 heads, held-out top-k test, heatmap |
 | `config_used.yaml` (in each) | Exact config that produced the folder |
-
-`results/sentiment_smoke/` is an early pipeline test with someone else's model — **do not use it in the paper**.
 
 ### Code and data
 
@@ -129,13 +123,12 @@ docs/
   metric_spec.md          exact definitions of every measure and statistic (use for Methods)
   response_to_feedback.md how each professor comment changed the design
   team_tasks.md           original task list (partly outdated; see "What's left" below)
-checkpoints/      model weights — NOT in git (see below)
+checkpoints/      model weights
 ```
 
 ### Model checkpoints
 
-Weights are too big for git. They live on **Ananya's DataHub account** at
-`~/lign167_final_project/checkpoints/`:
+Weights are too big for git, were trained in Datahub on GPU.
 
 | Checkpoint | Trained on | Val. accuracy |
 |---|---|---|
@@ -145,12 +138,11 @@ Weights are too big for git. They live on **Ananya's DataHub account** at
 
 All three: `bert-base-uncased`, lr 2e-5, AdamW, linear warmup 10%, seed 0, batch 32 (bios 16),
 max length 64 (bios 256). Anyone can retrain them with `scripts/finetune.py` (~10 min SST-2,
-~45 min bios on DataHub's GTX 1080 Ti). You never need the checkpoints just to analyse results:
-everything except `measure.py`, Exp 4, Exp 7 and Exp 8 runs from the saved CSVs.
+~45 min bios on DataHub's GTX 1080 Ti).
 
 ---
 
-## What was done, in order
+## Flow of Operations
 
 1. **Proposal feedback → design changes** (`docs/response_to_feedback.md`): added Bias in Bios as a high-bias task; unmarked-occupation baseline for markedness; log-odds scoring (probabilities saturate near 0/1); pre-registered metric with cluster-bootstrap CIs.
 2. **Data.** Sentiment: 10 EEC-style templates × gender words (pronouns, 8 family pairs, 10 name pairs, 22 occupations with "male/female" modifiers) × emotion words → 2,952 pairs. All names are single wordpieces (none dropped). Occupation % female updated to BLS CPS 2025 annual averages (cashier moved from female-stereotyped to neutral). Bios: 3,000 bios from 8 professions with ≤ 3 gender words; one "single" pair (first gender word swapped; used for attention analyses) and one "full" pair (all swapped; used for bias estimates) per bio.
@@ -160,36 +152,16 @@ everything except `measure.py`, Exp 4, Exp 7 and Exp 8 runs from the saved CSVs.
    - Exp 6 "biased" threshold changed from a fixed 0.1 log-odds (which labelled 95% of sentiment pairs as biased under the mask effect) to each effect's **median**, for both tasks; quadrant counts replaced by a disagreement rate vs 0.50 chance.
    - Bios bootstrap clusters changed from profession (only 8 clusters) to `bio_id`; Exp 4 now keeps each pair's male/female sentences together.
    - Exp 8 had an indexing bug that collapsed heads into layers; fixed and re-run (valid results are from commit `6a09505` onward), with a regression test.
-6. **Added after a "these results aren't impressive" check:** Exp 7 (gradient baseline) to make ρ ≈ 0.3 interpretable; positive-control model to test attention against a *known* bias; Exp 8 (per-head analysis with a held-out test, motivated by Vig et al., 2020).
-7. **Comparison:** `scripts/compare_tasks.py` builds the table and figures in `results/comparison/`.
-
 ---
 
 ## Caveats / limitations (put these in the paper)
 
 - One seed per model; only BERT-base.
 - Sentiment CIs are wide because only 10 templates are resampled; the control model's averaged-attention CI includes 0.
-- Templates are artificial; the neutral substitute is sometimes ungrammatical ("they feels").
 - Bios pairs swap pronouns/gendered nouns but not names; gender is very unbalanced in some professions (e.g. 5 male paralegals, 25 female software engineers).
 - [MASK] creates unnatural inputs, so the mask effect may be noisier than the swap effect.
 - CIs are not directly comparable across tasks (different bootstrap clusters).
-- Best-layer (L11) and best-head findings on all pairs are exploratory; the held-out Exp 8 numbers are the confirmatory ones.
 - Heads were chosen and tested within each model's own data; we did not test transfer of heads across tasks.
-
----
-
-## What's left
-
-- [ ] **Write the paper.** Suggested split:
-  | Section | Source | Owner |
-  |---|---|---|
-  | Intro + related work | proposal + `docs/response_to_feedback.md` (cite Jain & Wallace 2019, Wiegreffe & Pinter 2019, Pruthi et al. 2020, Abnar & Zuidema 2020, Bastings & Filippova 2020, Vig et al. 2020, De-Arteaga et al. 2019, Kiritchenko & Mohammad 2018) | Mehran |
-  | Data + methods | `docs/metric_spec.md`, the "What was done" section, checkpoint table | Ananya + Jazely |
-  | Results | results table, Figures 1–3, hypotheses scorecard, breakdowns | Ethan + Ananya |
-  | Discussion + limitations | thesis above + caveats list | everyone |
-- [ ] Pick 2–3 concrete disagreement examples from `results/*/exp6_disagreement/*.csv` to quote.
-- [ ] Fill in the individual-contributions section.
-- [ ] Optional: two more SST-2 seeds (copy `configs/finetune_sst2.yaml` and `configs/sentiment.yaml`, change `seed`, `output_dir`, `model.path`, `results_dir`).
 
 ---
 
@@ -203,16 +175,11 @@ python -m pytest -q                     # all tests should pass
 
 Always use `python -m pytest`, not bare `pytest` (a global pytest can shadow the env's). In VS Code, select the `gender-attn` interpreter.
 
-**On DataHub (GPU):** keep the preinstalled PyTorch; it supports the GTX 1080 Ti. Install with
-constraints so pip doesn't upgrade it or install NumPy 2:
-
 ```bash
 pip install --user -r requirements.txt -c <(printf "torch==2.2.1\nnumpy<2\n")
 ```
 
-Ignore the `cuDNN/cuFFT/cuBLAS factory` and TensorFlow messages in logs; they are harmless.
-
-## Rerunning things
+## Rerunning Experiments
 
 ```bash
 bash scripts/run_all.sh configs/sentiment.yaml     # build pairs → measure → Exp 1–8 for one model
@@ -232,12 +199,3 @@ python scripts/compare_tasks.py                    # rebuild results/comparison/
 | `exp7_gradient_baseline.py` | saliency, gradient × input, integrated gradients | **yes** |
 | `exp8_heads.py` | ρ for all 144 heads, held-out top-k test | **yes** |
 | `compare_tasks.py` | side-by-side table + figures | no |
-
-Run long jobs on DataHub with `nohup ... > some.log 2>&1 &` so they survive a closed tab, and check with `tail -5 some.log`. A DataHub server restart kills running jobs (files are kept).
-
-## Git workflow
-
-- `git pull` before starting work (results are pushed from DataHub, code often from laptops). If a push is rejected, run `git pull --rebase` then `git push`.
-- Pushing needs a GitHub **personal access token** as the password (account passwords don't work on the command line).
-- Never commit model weights or raw datasets (`.gitignore` handles this). Commit configs and result CSVs/figures so every number in the paper traces back to a config.
-- On a Mac (zsh), don't paste commands containing `# comments` unless you've run `setopt interactivecomments`.
