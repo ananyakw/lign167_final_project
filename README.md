@@ -4,7 +4,7 @@ LIGN 167 final project — Ananya Wasker, Ethan Baquiran, Jazely Tong, Mehran Ab
 
 ---
 
-## The project in one paragraph
+## Project Overview
 
 We test whether attention faithfully explains gender bias in ordinary fine-tuned BERT, where
 nobody has manipulated attention (unlike Pruthi et al., 2020). We fine-tuned our own BERT-base
@@ -154,7 +154,7 @@ max length 64 (bios 256). Anyone can retrain them with `scripts/finetune.py` (~1
    - Exp 8 had an indexing bug that collapsed heads into layers; fixed and re-run (valid results are from commit `6a09505` onward), with a regression test.
 ---
 
-## Caveats / limitations (put these in the paper)
+## Limitations
 
 - One seed per model; only BERT-base.
 - Sentiment CIs are wide because only 10 templates are resampled; the control model's averaged-attention CI includes 0.
