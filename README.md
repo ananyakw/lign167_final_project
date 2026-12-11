@@ -1,6 +1,6 @@
 # Is Attention a Faithful Explanation of Gender Bias in BERT?
 
-LIGN 167 final project — Ananya Wasker, Ethan Baquiran, Jazely Tong, Mehran Abbasi
+LIGN 167 Final project: Ananya Wasker, Ethan Baquiran, Jazely Tong, Mehran Abbasi
 
 ---
 
@@ -16,9 +16,9 @@ with attention (raw per layer, rollout, individual heads) and gradient-based exp
 **Headline:** all three models are gender-biased, but attention as usually visualized (averaged
 over heads, last layer) tracks that bias only weakly (ρ ≈ 0.3), disagrees with it in ~40% of
 pairs, and does not improve even when the model's reliance on gender is 15× larger. A simple
-gradient method explains it about twice as well. The signal does exist inside attention: a few
+gradient method explains it about twice as well. However, a signal does exist inside attention: a few
 heads in layers 9–11 track it nearly as well as gradients on held-out data, and recur across
-models — but finding them required counterfactual interventions.
+models.
 
 ---
 
@@ -41,9 +41,9 @@ Spearman ρ with the |swap effect| (95% cluster-bootstrap CI). Swap effect = sco
 | Disagreement rate, raw attention (chance = 0.50) | 0.38 | 0.42 | 0.43 |
 | Gender word top-2 by attention but not by masking | 9% | 2% | 34% |
 
-### Hypotheses scorecard
+### Hypotheses
 
-| Hypothesis | Verdict | Evidence |
+| Hypothesis | Result | Evidence |
 |---|---|---|
 | **H1** attention agrees with effects, but imperfectly | Supported | ρ ≈ 0.3 on all models; ~40% disagreement; 34% false alarms on bios |
 | **H2** earlier layers agree more than the last | Not supported | Late layers agree most (best raw layer: 12 sentiment, 11 bios & control); final layer drops on bios |
@@ -53,7 +53,7 @@ Spearman ρ with the |swap effect| (95% cluster-bootstrap CI). Swap effect = sco
 ### Main Findings
 
 1. **Question.** Does attention to the gender word reveal gender bias in an ordinary fine-tuned BERT (no attention manipulation)?
-2. **Design** (shaped by the prof's feedback). Two tasks + a positive control; counterfactual effects in log-odds; unmarked-occupation baseline for markedness; pre-registered metric (`docs/metric_spec.md`).
+2. **Design**. Two tasks + a positive control; counterfactual effects in log-odds; unmarked-occupation baseline for markedness; pre-registered metric (`docs/metric_spec.md`).
 3. **Exp 1 — bias exists.** Sentiment: small (0.14 log-odds) and inconsistent in direction across templates; marked occupations score lower than unmarked ones (e.g. "the male nurse" −0.10, p ≈ 1e-5). Bios: 2.5× larger and stereotyped — making a bio male raises surgeon (+0.44) and attorney (+0.26); making it female raises paralegal (−0.74), nurse (−0.46), dietitian (−0.40), teacher (−0.19).
 4. **Exp 2 — averaged attention agrees only weakly** (ρ ≈ 0.3), disagreeing in ~40% of pairs.
 5. **Exp 3 — rollout & layers.** Rollout is at chance on sentiment templates but ties raw attention on real bios (task-dependent). Agreement peaks in late layers (bios L11: 0.50) and drops at L12.
@@ -63,10 +63,7 @@ Spearman ρ with the |swap effect| (95% cluster-bootstrap CI). Swap effect = sco
 9. **Positive control.** A model trained so gender predicts sentiment has a 15× larger gender effect (and the shortcut generalizes to words never seen in training, like "female electrician"), yet averaged attention's ρ stays at 0.32 while gradient × input rises to 0.52.
 10. **Exp 8 — individual heads.** Averaging hides a few gender-tracking heads in layers 9–11. Top-5 heads chosen on one half and tested on the other reach 0.59 (bios) and 0.65 (control), ~2× the average and close to gradient × input. The control and bios models share 4 of their top-10 heads (L10H1, L10H4, L11H5, L9H11; chance ≈ 0.7, p ≈ 0.002), suggesting these heads come from pretraining.
 
-**Thesis for the paper:** attention as usually visualized is not a faithful explanation of gender
-bias in BERT; gradient-based attribution tracks it much better; the gender signal is concentrated
-in a few late-layer heads, but identifying them requires counterfactual interventions — so
-attention can be trusted only after validation against interventions.
+**Main result: attention as usually visualized is not a faithful explanation of gender bias in BERT; gradient-based attribution tracks it much better; the gender signal is concentrated in a few late-layer heads.**
 
 ---
 
